@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const Database = require('better-sqlite3');
 
@@ -5,7 +6,8 @@ const app = express();
 const PORT = 3000;
 
 // Connect to SQLite database
-const db = new Database('tasks.db');
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'tasks.db');
+const db = new Database(DB_PATH);
 
 // Middleware
 app.use(express.json());
